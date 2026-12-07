@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Login' }} | LandChain AI{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-side"><div class="eyebrow">LANDCHAIN AI</div><h2>Property records deserve a verifiable history.</h2><p>Secure your workspace with document fingerprints, AI-assisted screening and traceable record events.</p><div class="auth-bullets"><span>✓ Document integrity checks</span><span>✓ Ownership history</span><span>✓ Property map visualization</span></div></div>
+<div class="auth-card"><h2>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h2><p class="text-secondary">{{ 'Register to manage land records.' if mode=='register' else 'Sign in to continue to your dashboard.' }}</p>
+<form method="post">
+ {% if mode=='register' %}<label class="form-label">Full name</label><input class="form-control mb-3" name="name" required>{% endif %}
+ <label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required>
+ <label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" minlength="8" required>
+ <button class="btn btn-primary w-100 mt-2">{{ 'Create account' if mode=='register' else 'Sign in' }}</button>
+</form>
+<div class="small text-secondary mt-3">{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</div>
+{% if mode=='login' %}<div class="demo-credentials mt-4"><b>Demo administrator</b><br>admin@landchain.local<br>Password: Admin123!</div>{% endif %}
+</div></div>{% endblock %}

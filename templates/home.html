@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}LandChain AI | Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-lg-5 mb-4">
+ <div class="row align-items-center"><div class="col-lg-7">
+  <div class="eyebrow">BLOCKCHAIN · IPFS-READY · AI SCREENING</div>
+  <h1 class="display-5 fw-bold mt-3">A clearer, safer way to manage land records.</h1>
+  <p class="lead text-secondary mt-3">Register property, verify document integrity, review suspicious records and track ownership changes in one transparent workspace.</p>
+  <div class="d-flex gap-2 flex-wrap mt-4">
+   {% if logged_user %}<a class="btn btn-primary btn-lg" href="{{ url_for('dashboard') }}">Open dashboard</a>{% else %}<a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Get started</a><a class="btn btn-outline-dark btn-lg" href="{{ url_for('login') }}">Sign in</a>{% endif %}
+  </div>
+ </div><div class="col-lg-5 mt-4 mt-lg-0"><div class="hero-graphic"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="land-symbol">⌂</div><div class="float-chip chip-a">SHA-256 verified</div><div class="float-chip chip-b">AI anomaly screening</div><div class="float-chip chip-c">Tamper-evident log</div></div></div></div>
+</section>
+<div class="row g-3 mb-4">
+ {% for label,value,icon in [('Registered properties',stats.lands,'⌂'),('Ledger transactions',stats.transactions,'↗'),('Records for review',stats.flagged,'!'),('Registered users',stats.users,'◎')] %}
+ <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon">{{ icon }}</div><div class="stat-number">{{ value }}</div><div class="stat-label">{{ label }}</div></div></div>
+ {% endfor %}
+</div>
+<div class="row g-4"><div class="col-lg-7"><div class="panel h-100"><div class="panel-heading"><div><div class="eyebrow">ACTIVITY</div><h3>Recent blockchain activity</h3></div><a href="{{ url_for('transactions') if logged_user else url_for('login') }}">View all →</a></div>
+ {% if recent %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Property</th><th>Type</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for t in recent %}<tr><td><strong>{{ t.land_code }}</strong><div class="small text-secondary">{{ t.title }}</div></td><td>{{ t.tx_type.replace('_',' ') }}</td><td class="small">{{ t.created_at[:10] }}</td><td><span class="status status-ok">Confirmed</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No transactions yet. Register a property to create the first ledger entry.</div>{% endif %}
+ </div></div><div class="col-lg-5"><div class="panel h-100"><div class="eyebrow">PLATFORM MODULES</div><h3 class="mb-3">Built around your research paper</h3>
+ <div class="feature-row"><span>01</span><div><b>Document integrity</b><small>SHA-256 fingerprints for uploaded deeds</small></div></div>
+ <div class="feature-row"><span>02</span><div><b>Fraud screening</b><small>Isolation Forest anomaly detection</small></div></div>
+ <div class="feature-row"><span>03</span><div><b>Ownership traceability</b><small>Hash-linked local transaction history</small></div></div>
+ <div class="feature-row"><span>04</span><div><b>Geo-visualization</b><small>Map property coordinates</small></div></div>
+ </div></div></div>
+<div class="notice mt-4"><b>Prototype disclosure:</b> This runs locally without API keys. The transaction chain is a local tamper-evident simulation, and uploaded files are stored locally. Real Ethereum/Sepolia, IPFS, government identity verification and legal registration require separate deployment credentials, contracts and approvals.</div>
+{% endblock %}

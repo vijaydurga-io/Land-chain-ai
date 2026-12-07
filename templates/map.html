@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Land map | LandChain AI{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}<div class="page-title"><div><div class="eyebrow">GEO-VISUALIZATION</div><h1>Land location map</h1><p>Map view of your registered properties. Map tiles require an internet connection.</p></div></div>
+<div class="panel p-2"><div id="map"></div></div><div class="small text-secondary mt-2">Map data is based on the coordinates entered during registration. Confirm coordinates independently before relying on them.</div>
+{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const lands={{ lands|tojson }};
+const map=L.map('map').setView([13.0827,80.2707],6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+const bounds=[];
+lands.forEach(l=>{const p=[l.latitude,l.longitude];bounds.push(p);L.marker(p).addTo(map).bindPopup(`<b>${l.land_code}</b><br>${l.title}<br>${l.location}<br>${l.fraud_status}`);});
+if(bounds.length) map.fitBounds(bounds,{padding:[35,35],maxZoom:14});
+</script>{% endblock %}

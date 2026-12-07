@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register land | LandChain AI{% endblock %}
+{% block content %}<div class="page-title"><div><div class="eyebrow">PROPERTY INTAKE</div><h1>Register a land parcel</h1><p>Enter the property information and attach an ownership document.</p></div></div>
+<form method="post" enctype="multipart/form-data"><div class="row g-4"><div class="col-lg-8"><div class="panel"><h3 class="mb-4">Land information</h3><div class="row g-3">
+<div class="col-12"><label class="form-label">Property title</label><input class="form-control" name="title" placeholder="e.g. Residential plot - Anna Nagar" required></div>
+<div class="col-12"><label class="form-label">Address / location description</label><input class="form-control" name="location" placeholder="Street, locality, city" required></div>
+<div class="col-md-6"><label class="form-label">Land area (sq.ft)</label><input class="form-control" name="area" type="number" min="0.01" step="0.01" required></div>
+<div class="col-md-6"><label class="form-label">Declared value (₹)</label><input class="form-control" name="price" type="number" min="0" step="0.01" required></div>
+<div class="col-md-6"><label class="form-label">Latitude</label><input class="form-control" name="latitude" type="number" step="any" placeholder="13.0827" required></div>
+<div class="col-md-6"><label class="form-label">Longitude</label><input class="form-control" name="longitude" type="number" step="any" placeholder="80.2707" required></div>
+</div></div>
+<div class="panel mt-4"><h3 class="mb-2">Ownership document</h3><p class="text-secondary small">PDF, JPG or PNG · maximum 16 MB. The file is hashed using SHA-256 after upload.</p><input class="form-control" type="file" name="document" accept=".pdf,.png,.jpg,.jpeg"><div class="small text-secondary mt-2">Document upload is optional for this local demonstration.</div></div>
+</div><div class="col-lg-4"><div class="panel"><div class="eyebrow">WHAT HAPPENS NEXT</div><div class="step-list"><div><b>01</b><span>Save property details</span></div><div><b>02</b><span>Generate document fingerprint</span></div><div><b>03</b><span>Run AI anomaly screening</span></div><div><b>04</b><span>Create ledger transaction and QR code</span></div></div><button class="btn btn-primary w-100 mt-4">Register property</button></div></div></div></form>{% endblock %}
